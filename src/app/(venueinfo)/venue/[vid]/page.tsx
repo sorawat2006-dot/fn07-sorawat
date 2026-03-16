@@ -31,13 +31,13 @@ const venueData = new Map<string, VenueDetail>([
   ],
 ]);
 
-export default function VenueDetailPage({
+export default async function VenueDetailPage({
   params,
 }: {
-  params?: { vid?: string };
+  params: Promise<{ vid: string }>;
 }) {
-  const vid = params?.vid || "001";
-  const venue = venueData.get(vid) || venueData.get("001");
+  const { vid } = await params;
+  const venue = venueData.get(vid) ?? venueData.get("001");
 
   return (
     <main className="p-5">
